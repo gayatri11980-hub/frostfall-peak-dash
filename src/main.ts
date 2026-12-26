@@ -1073,8 +1073,6 @@ class FrostfallGame {
       this.syncState();
     });
 
-    this.unsubAutoSave = registerAutoSave(() => this.getPersistedRecords());
-
     // Load all 12 .glb models in parallel (including Rescue Helicopter, Yeti, snowboard, hang glider & rescue flare gun)
     const gltfLoader = new GLTFLoader();
     try {
@@ -1241,6 +1239,7 @@ class FrostfallGame {
     this.composer.render();
     ytPlayables.notifyFirstFrameReady();
     await Promise.allSettled([recordsPromise, langPromise]);
+    this.unsubAutoSave = registerAutoSave(() => this.getPersistedRecords());
     this.startLoop();
     ytPlayables.notifyGameReady();
   }

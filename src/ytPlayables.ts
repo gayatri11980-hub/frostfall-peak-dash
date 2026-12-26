@@ -173,6 +173,11 @@ class YouTubePlayablesBridge {
   }
 
   public onAudioEnabledChange(callback: (isAudioEnabled: boolean) => void): () => void {
+    // Outside Playables, the v1 no-op SDK fires false synchronously on subscribe,
+    // which would permanently lock out the standalone mute toggle.
+    if (!this.isInPlayablesEnv()) {
+      return () => {};
+    }
     try {
       if (typeof ytgame !== 'undefined' && typeof ytgame.system?.onAudioEnabledChange === 'function') {
         return ytgame.system.onAudioEnabledChange((enabled) => {
